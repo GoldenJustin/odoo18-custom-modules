@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="view_pos_margin_report_wizard_form" model="ir.ui.view">
+        <field name="name">pos.margin.report.wizard.form</field>
+        <field name="model">pos.margin.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="POS Margin Report">
+                <group>
+                    <group>
+                        <field name="date_from" widget="datetime"/>
+                        <field name="date_to" widget="datetime"/>
+                    </group>
+                    <group>
+                        <field name="warehouse_ids" widget="many2many_tags"/>
+                        <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate_excel_report" 
+                            string="Generate Excel Report" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_pos_margin_report_wizard" model="ir.actions.act_window">
+        <field name="name">POS Margin Report</field>
+        <field name="res_model">pos.margin.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Item under POS Reporting -->
+    <menuitem id="menu_pos_margin_report"
+              name="Margin Report"
+              parent="point_of_sale.menu_point_rep"
+              action="action_pos_margin_report_wizard"
+              sequence="10"/>
+</odoo>

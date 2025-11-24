@@ -13,12 +13,20 @@
     'author': "Justin Msengi",
     'category': 'Point of Sale/Reporting',
     'version': '18.0.1.0.0',
-    'depends': ['point_of_sale'],
+    'website': 'https://github.com/GoldenJustin',
+    'license': 'LGPL-3',
+    'depends': [
+        'base',
+        'point_of_sale',
+        'stock',
+    ],
     'data': [
         'security/ir.model.access.csv',
-        'views/pos_margin_report_wizard.xml',
-        'views/pos_menus.xml',
+        'wizard/pos_margin_report_wizard_views.xml',
     ],
+    'external_dependencies': {
+        'python': ['xlsxwriter'],
+    },
     'installable': True,
     'application': False,
     'auto_install': False,
